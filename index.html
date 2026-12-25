@@ -20,7 +20,7 @@
   <!-- Title when the link is shared in a text or on social -->
   <meta property="og:description" content="Small group personal training, nutrition coaching and athlete development. Across from Marty's Bagels.">
   <!-- Summary when the link is shared -->
-  <meta property="og:image" content="https://overdrive.guerz.lol/images/od-logo.png">
+  <meta property="og:image" content="https://overdrive.guerz.lol/images/og.jpg">
   <!-- Picture when the link is shared; previews need the full address, not a short path -->
   <link rel="icon" type="image/png" href="images/od-logo.png">
   <!-- The little logo on the browser tab -->
@@ -30,7 +30,7 @@
   <!-- Same, for the server that sends the font files -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Archivo:wght@400;600;800&display=swap">
   <!-- Big Shoulders Display for the loud headlines, Archivo for everything else -->
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=20261225a">
   <!-- All the site's styles, in one file -->
   <script type="application/ld+json">
   {
@@ -88,7 +88,9 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <!-- First screen: what this place is and the two ways in -->
       <div class="wrap hero-inner">
-        <!-- Centered column -->
+        <!-- Two columns on a laptop: words left, the barbell right -->
+        <div class="hero-copy">
+        <!-- The words -->
         <p class="eyebrow">Orangeburg, NY · Small group personal training</p>
         <!-- Where and what, in one line -->
         <h1 class="hero-title" id="hero-title">No-bullsh*t training that gets you results.</h1>
@@ -104,6 +106,40 @@
         </div>
         <p class="hero-proof">★★★★★ 46 five-star reviews</p>
         <!-- Social proof, from their own Instagram bio -->
+        </div>
+        <div class="loader">
+          <!-- The game: load plates on the bar, like the barbell in the OD logo -->
+          <p class="load-total"><span id="total">45</span> lb</p>
+          <!-- What's on the bar right now; the empty bar weighs 45 -->
+          <svg class="bar" id="bar" viewBox="0 0 600 230" role="img" aria-label="A barbell. Each plate you add goes on both ends.">
+            <!-- The barbell, drawn in code -->
+            <g id="lift">
+              <!-- Everything that rises when you hit the goal -->
+              <rect class="shaft" x="14" y="106" width="572" height="12" rx="6"/>
+              <!-- The bar itself -->
+              <rect class="collar" x="178" y="92" width="18" height="40" rx="3"/>
+              <!-- Left collar -->
+              <rect class="collar" x="404" y="92" width="18" height="40" rx="3"/>
+              <!-- Right collar -->
+              <g id="plates"></g>
+              <!-- The plates, drawn by the script -->
+            </g>
+            <rect class="floor" x="0" y="222" width="600" height="8"/>
+            <!-- The platform -->
+          </svg>
+          <p class="hint" id="hint" role="status">Load the bar. Hit 225.</p>
+          <!-- What to do; screen readers hear it change -->
+          <div class="plate-btns">
+            <!-- Plate buttons: each one adds a pair -->
+            <button type="button" class="plate-btn" data-lb="45">+45s</button>
+            <button type="button" class="plate-btn" data-lb="25">+25s</button>
+            <button type="button" class="plate-btn" data-lb="10">+10s</button>
+            <button type="button" class="plate-btn plate-btn--strip" id="strip">Strip it</button>
+            <!-- Takes everything off -->
+          </div>
+          <button type="button" class="btn btn--ghost" id="auto">Load it for me</button>
+          <!-- Always reaches 225 -->
+        </div>
       </div>
     </section>
 
@@ -272,5 +308,7 @@
     </div>
   </footer>
 
+  <script src="js/bar.js?v=20261225a" defer></script>
+  <!-- The barbell game -->
 </body>
 </html>
