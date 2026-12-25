@@ -1,0 +1,180 @@
+/* ==========================================================
+   Overdrive Fitness — styles.css
+   Colors come straight from the OD logo: barbell red and black.
+   Fonts: Big Shoulders Display (loud headlines), Archivo (text).
+   ========================================================== */
+
+:root {                                            /* site-wide color and size settings */
+  --red: #e21e26;                                  /* the exact red from the OD logo */
+  --red-dark: #b5131a;                             /* a darker red for hover */
+  --ink: #121212;                                  /* near-black for dark sections */
+  --ink-2: #1d1d1d;                                /* a step lighter, for dark cards */
+  --bone: #f3efe8;                                 /* warm off-white for light sections */
+  --text: #161616;                                 /* body text on light backgrounds */
+  --muted: #5c5650;                                /* quieter text on light backgrounds */
+  --muted-light: #b8b2aa;                          /* quieter text on dark backgrounds */
+  --max: 1120px;                                   /* widest the content column gets */
+}
+
+* { box-sizing: border-box; }                      /* padding and borders count inside widths */
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; } /* menu links glide down, and stop below the sticky header */
+
+body {                                             /* page defaults */
+  margin: 0;                                       /* no white gap around the page */
+  font: 400 17px/1.6 'Archivo', system-ui, sans-serif; /* body font, size and line spacing */
+  color: var(--text);                              /* default text color */
+  background: var(--bone);                         /* default background */
+}
+
+img { max-width: 100%; height: auto; display: block; } /* images never overflow and sit on their own line */
+
+h1, h2, h3 { margin: 0; line-height: .95; }        /* tight headlines with no default gaps */
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; } /* the centered content column */
+
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; } /* clear keyboard focus ring everywhere */
+
+.skip-link {                                       /* the hidden "skip to content" link */
+  position: absolute; left: -9999px; top: 8px;     /* parked off-screen until focused */
+  padding: 10px 16px; background: var(--red); color: #fff; font-weight: 800; z-index: 100; /* red tag when it shows */
+}
+.skip-link:focus { left: 8px; }                    /* slides on-screen when tabbed to */
+
+/* ---------- buttons ---------- */
+.btn {                                             /* the main red button */
+  display: inline-block;                           /* sits in a line but takes padding */
+  padding: 14px 26px;                              /* big tap target */
+  background: var(--red); color: #fff;             /* red with white text */
+  font: 800 15px/1 'Archivo', sans-serif;          /* bold */
+  text-transform: uppercase; letter-spacing: .06em; /* sporty all-caps label */
+  text-decoration: none;                           /* no underline */
+  border: 2px solid var(--red);                    /* border so the ghost version lines up the same size */
+  transition: background .15s ease, transform .15s ease; /* smooth hover */
+}
+.btn:hover { background: var(--red-dark); border-color: var(--red-dark); transform: translateY(-2px); } /* darker and lifts a touch */
+.btn--small { padding: 10px 16px; font-size: 13px; } /* smaller version for the header */
+.btn--ghost { background: transparent; border-color: #fff; color: #fff; } /* outline button for dark backgrounds */
+.btn--ghost:hover { background: #fff; color: var(--ink); border-color: #fff; } /* fills white on hover */
+.btn--ghost-dark { background: transparent; border-color: var(--ink); color: var(--ink); } /* outline button for light backgrounds */
+.btn--ghost-dark:hover { background: var(--ink); color: #fff; border-color: var(--ink); } /* fills black on hover */
+
+/* ---------- header ---------- */
+.site-header {                                     /* top bar */
+  position: sticky; top: 0; z-index: 50;           /* stays at the top while scrolling */
+  background: var(--ink);                          /* black bar */
+  border-bottom: 3px solid var(--red);             /* red stripe under it */
+}
+.header-inner { display: flex; align-items: center; gap: 24px; padding-top: 12px; padding-bottom: 12px; } /* logo, menu, button in a row */
+.logo img { width: 121px; }                        /* logo size */
+.site-nav { display: flex; gap: 22px; margin-left: auto; } /* menu pushed to the right */
+.site-nav a {                                      /* each menu link */
+  color: #fff; text-decoration: none;              /* white, no underline at rest */
+  font: 600 15px 'Archivo', sans-serif;            /* medium weight */
+  text-transform: uppercase; letter-spacing: .06em; /* all-caps to match the buttons */
+}
+.site-nav a:hover { color: var(--red); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; } /* red with an underline on hover */
+
+/* ---------- hero ---------- */
+.hero {                                            /* first screen */
+  background:                                      /* two layers: */
+    repeating-linear-gradient(-55deg, transparent 0 22px, rgba(255,255,255,.025) 22px 24px), /* faint diagonal stripes, like gym flooring */
+    var(--ink);                                    /* over solid black */
+  color: #fff;                                     /* white text */
+  padding: 96px 0 88px;                            /* lots of room */
+  overflow: hidden;                                /* hides anything poking past the edges */
+}
+.eyebrow { margin: 0 0 18px; color: var(--red); font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: 14px; } /* small red line above the headline */
+.hero-title {                                      /* the big headline */
+  font: 900 clamp(56px, 10vw, 128px)/.88 'Big Shoulders Display', sans-serif; /* huge, shrinks on phones */
+  text-transform: uppercase;                       /* all caps */
+  max-width: 11ch;                                 /* wraps into a tight stack */
+}
+.hero-sub { max-width: 46ch; margin: 24px 0 32px; font-size: 19px; color: var(--muted-light); } /* supporting line */
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; } /* the two buttons, wrapping on small screens */
+.hero-proof { margin: 26px 0 0; font-weight: 600; letter-spacing: .04em; } /* the star rating line */
+
+/* ---------- section headings ---------- */
+.section-title {                                   /* every section's heading */
+  font: 900 clamp(40px, 6vw, 68px)/.92 'Big Shoulders Display', sans-serif; /* big condensed */
+  text-transform: uppercase;                       /* all caps */
+  margin-bottom: 32px;                             /* space under it */
+}
+.section-title--light { color: #fff; }             /* for dark sections */
+
+/* ---------- programs ---------- */
+.programs { padding: 88px 0; }                     /* section spacing */
+.program-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } /* two equal cards */
+.program {                                         /* one program card */
+  display: flex; flex-direction: column;           /* stacks its parts, so the button can sit at the bottom */
+  padding: 36px 32px;                              /* inner room */
+  background: #fff;                                /* white card */
+  border-top: 8px solid var(--red);                /* thick red top edge */
+}
+.program--dark { background: var(--ink-2); color: #fff; } /* the athlete card is dark */
+.program-tag { margin: 0 0 8px; color: var(--red); font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: 13px; } /* who it's for */
+.program-name { font: 900 44px/.95 'Big Shoulders Display', sans-serif; text-transform: uppercase; } /* program name */
+.program-price { margin: 14px 0 20px; font-weight: 600; color: var(--muted); } /* price line */
+.program--dark .program-price { color: var(--muted-light); } /* softer gray on the dark card */
+.price-now { font: 900 40px/1 'Big Shoulders Display', sans-serif; color: var(--red); } /* the price, big and red */
+.price-was { margin-left: 6px; }                   /* gap before the crossed-out price */
+.checklist { list-style: none; margin: 0 0 28px; padding: 0; flex: 1; } /* list that grows, pushing the button down */
+.checklist li { position: relative; padding: 8px 0 8px 30px; border-bottom: 1px solid rgba(0,0,0,.1); } /* each item, room on the left for the check */
+.program--dark .checklist li { border-bottom-color: rgba(255,255,255,.12); } /* lighter divider on the dark card */
+.checklist li::before { content: "✓"; position: absolute; left: 0; top: 8px; color: var(--red); font-weight: 800; } /* red check mark */
+.program .btn { align-self: flex-start; }          /* button hugs its text instead of stretching */
+
+/* ---------- proof ---------- */
+.proof { background: var(--red); padding: 88px 0; } /* red band */
+.proof .section-title { color: var(--ink); }      /* black heading on red */
+.proof-card { margin: 0; padding: 32px; background: var(--ink); color: #fff; max-width: 760px; } /* black card */
+.proof-name { margin: 0 0 12px; font: 900 34px/1 'Big Shoulders Display', sans-serif; text-transform: uppercase; } /* athlete name */
+.proof-name span { display: block; margin-top: 6px; font: 600 14px 'Archivo', sans-serif; letter-spacing: .1em; color: var(--muted-light); } /* school line under it */
+.proof-text { margin: 0; font-size: 18px; }        /* the story */
+
+/* ---------- supplements ---------- */
+.supps { padding: 72px 0; }                        /* section spacing */
+.supps-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; } /* text left, button right */
+.supps-inner p { max-width: 58ch; margin: 0; color: var(--muted); } /* the explanation */
+.supps .section-title { margin-bottom: 14px; }     /* tighter gap here */
+
+/* ---------- visit ---------- */
+.visit { background: var(--ink); color: #fff; padding: 88px 0; } /* dark section */
+.visit-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; align-items: center; } /* text and map */
+.visit-address { font-style: normal; font-size: 22px; font-weight: 600; line-height: 1.4; } /* address, not italic like the browser default */
+.visit-note { color: var(--muted-light); margin: 12px 0 0; } /* landmark and hours note */
+.visit-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; } /* the two buttons */
+.visit-map { width: 100%; height: 380px; border: 0; border-top: 8px solid var(--red); } /* the map, with the red top edge */
+
+/* ---------- footer ---------- */
+.site-footer { background: #000; color: var(--muted-light); padding: 28px 0; } /* black footer */
+.footer-inner { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; } /* logo, text, icons in a row */
+.footer-text { margin: 0; font-size: 14px; }       /* small copyright line */
+.socials { display: flex; gap: 10px; margin-left: auto; } /* icons pushed to the right */
+.social {                                          /* one icon link */
+  display: grid; place-items: center;              /* centers the icon */
+  width: 44px; height: 44px;                       /* big enough to tap */
+  color: #fff;                                     /* the SVGs use this color */
+  border: 2px solid #333;                          /* subtle ring */
+  transition: color .15s ease, border-color .15s ease; /* smooth hover */
+}
+.social:hover { color: var(--red); border-color: var(--red); } /* red on hover */
+
+/* ---------- phones and small tablets ---------- */
+@media (max-width: 820px) {
+  .header-inner { flex-wrap: wrap; gap: 12px 18px; } /* header can wrap onto two lines */
+  .site-nav { order: 3; width: 100%; margin-left: 0; justify-content: space-between; gap: 10px; } /* menu drops to its own row, spread edge to edge */
+  .site-nav a { font-size: 13px; letter-spacing: .04em; } /* a bit smaller so all four links fit on a phone */
+  .btn--small { margin-left: auto; padding: 10px 12px; } /* call button stays on the right of the logo, a little slimmer */
+  .logo img { width: 96px; }                       /* smaller logo so the logo and call button share one row */
+  .hero { padding: 64px 0 56px; }                  /* less padding */
+  .program-grid, .visit-grid { grid-template-columns: minmax(0, 1fr); } /* cards and map stack */
+  .programs, .proof, .visit { padding: 64px 0; }   /* less padding */
+  .socials { margin-left: 0; }                     /* icons sit under the text */
+}
+
+@media (prefers-reduced-motion: reduce) {          /* visitors who turned motion off */
+  html { scroll-behavior: auto; }                  /* menu links jump instead of glide */
+  .btn, .social { transition: none; }              /* no hover animation */
+  .btn:hover { transform: none; }                  /* no lift */
+}
